@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Blocca ogni connessione: la pagina non può inviare le fatture da nessuna parte. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Controllo fatture</title>
+<meta name="description" content="Controlla le fatture elettroniche ricevute prima di pagarle: IBAN cambiati, doppioni, importi anomali. Tutto nel browser, senza inviare dati.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F5568'/%3E%3Cpath d='M9 16.5l5 5 9-11' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<a class="salta" href="#vista">Vai al contenuto</a>
+
+<header class="testata">
+  <div class="largo">
+    <div class="titolo">
+      <h1>Controllo fatture</h1>
+      <p>Cosa verificare prima di pagare. I file restano sul tuo computer.</p>
+    </div>
+    <div class="carica">
+      <input type="file" id="file" multiple accept=".xml,.p7m" class="nascosto">
+      <label for="file" class="btn pieno">Carica fatture XML</label>
+      <button type="button" class="btn" id="svuota" hidden>Torna alla demo</button>
+    </div>
+  </div>
+</header>
+
+<main class="largo">
+  <div id="origine" class="origine"></div>
+  <div id="messaggi" role="status" aria-live="polite"></div>
+
+  <nav aria-label="Sezioni" class="schede">
+    <a href="#controlli">Controlli</a>
+    <a href="#scadenze">Scadenze</a>
+    <a href="#iva">IVA</a>
+    <a href="#regole">Regole</a>
+  </nav>
+
+  <div id="vista" tabindex="-1"></div>
+  <noscript>Per leggere le fatture serve JavaScript attivo.</noscript>
+</main>
+
+<footer class="largo">
+  <p>Progetto di Emiliano Civettini. Codice scritto da agenti IA sotto la sua supervisione. Non sostituisce il controllo di un commercialista.</p>
+</footer>
+
+<script src="js/lettore.js"></script>
+<script src="js/controlli.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
